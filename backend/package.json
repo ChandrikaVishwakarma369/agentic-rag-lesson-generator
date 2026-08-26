@@ -1,0 +1,31 @@
+{
+  "name": "rag-lesson-generator-backend",
+  "version": "1.0.0",
+  "description": "Self-Evaluating RAG Lesson Content Generator — backend API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "rag",
+    "express",
+    "mongodb",
+    "gemini"
+  ],
+  "license": "ISC",
+  "dependencies": {
+    "@google/genai": "^2.18.0",
+    "cors": "^2.8.6",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "mongoose": "^8.9.5",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}
