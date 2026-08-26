@@ -32,7 +32,8 @@ const LessonContentSchema = z.object({
 
 const GenerateLessonInputSchema = z.object({
   topic: z.string().trim().min(2, 'Topic must be at least 2 characters').default('Introduction to RAG'),
-  demoInjectFailure: z.boolean().optional().default(false)
+  demoInjectFailure: z.boolean().optional().default(false),
+  demoMode: z.boolean().optional().default(false)
 });
 
 module.exports = {

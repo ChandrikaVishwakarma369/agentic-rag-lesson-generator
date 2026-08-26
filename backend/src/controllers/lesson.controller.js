@@ -1,11 +1,18 @@
 const OrchestratorService = require('../services/orchestrator.service');
 const LessonRun = require('../models/LessonRun');
 const { GenerateLessonInputSchema } = require('../validators/lesson.validator');
-
 async function generateLesson(req, res, next) {
   try {
     const validatedInput = GenerateLessonInputSchema.parse(req.body);
-    const result = await OrchestratorService.executeWorkflow(validatedInput);
+
+    const shouldInjectFailure = Boolean(
+      validatedInput.demoInjectFailure || validatedInput.demoMode
+    );
+
+    const result = await OrchestratorService.executeWorkflow({
+      topic: validatedInput.topic,
+      demoInjectFailure: shouldInjectFailure
+    });
 
     return res.status(200).json({
       success: true,
